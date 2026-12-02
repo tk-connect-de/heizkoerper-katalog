@@ -604,12 +604,11 @@ HK_BOOT.push(function(){
         + '<div id="p2" hidden><div class="row" style="margin-top:0;gap:14px;align-items:flex-end">'
         + '<div><label class="lbl" for="bl">Baulänge (mm)</label><input id="bl" type="text" inputmode="decimal" value="900" style="width:150px;'+IN+'"></div>'
         + '<div style="padding-bottom:12px;font-size:22px;color:var(--muted)">÷</div>'
-        + '<div><label class="lbl" for="tl">Teilung je Glied (mm)</label><input id="tl" type="text" inputmode="decimal" value="'+(k.teilung_mm || '')+'" placeholder="mm" style="width:150px;'+IN+'"></div></div>'
-        + '<div id="tlh" style="margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted)">'+(k.teilung_mm ? 'Teilung '+String(k.teilung_mm).replace('.', ',')+' mm je Glied laut Herstellerkatalog (anpassbar)' : 'Für diese Bauart liegt kein belegter Wert vor. Bitte die Teilung (Baulänge je Glied) aus dem Datenblatt eintragen.')+'</div></div>'
+        + '<div><label class="lbl" for="tl">Teilung je Glied (mm)</label><input id="tl" type="text" inputmode="decimal" value="'+(k.teilung_mm || '')+'" placeholder="mm" style="width:150px;'+IN+'"></div></div></div>'
         + '<div style="margin:14px 0 4px;color:var(--ink);font-size:15px" id="glres"></div>'
         + '<div class="row"><button type="button" class="ghost" id="glok" style="border-color:var(--accent);color:var(--accent);font-weight:600">Übernehmen</button></div>';
       body.appendChild(box);
-      var mode = 1, inp = $('gl'), bl = $('bl'), tl = $('tl'), tlh = $('tlh');
+      var mode = 1, inp = $('gl'), bl = $('bl'), tl = $('tl');
       function num(el){ return parseFloat(String(el.value).replace(',','.')) || 0; }
       function teil(){ var t = num(tl); return (t > 0 && t < 10) ? t * 10 : t; }
       var GMAX = 200;   /* mehr Glieder hat kein realer Heizkörper */
@@ -649,9 +648,7 @@ HK_BOOT.push(function(){
         if(w == null) return;   /* nicht lieferbar: gar nicht anzeigen */
         c2.appendChild(chipBtn(L+' mm', w==null ? 'nicht lieferbar' : fmtE(cvT(w))+' W', function(){ sel.laenge = L; finish(w); }, w==null));
       });
-      body.appendChild(c2);
-      if(k.hinweis){ var hn = document.createElement('p'); hn.className='hint'; hn.style.cssText='margin:14px 2px 0;font-size:13px;line-height:1.45;color:var(--muted)'; hn.textContent = k.hinweis; body.appendChild(hn); }
-      return;
+      body.appendChild(c2); return;
     }
 
     if(step === 'breite'){
@@ -665,21 +662,6 @@ HK_BOOT.push(function(){
     }
   }
 
-  /* Hinweis zum Exponenten: Herstellerbereich der Kategorie gegen das eingestellte n halten (nur bei 55/45/20 °C relevant) */
-  function nHinweis(k){
-    var el = $('bedinfo'); if(cfg.bed === 'norm' || !k || !k.n_herst) return;
-    var lo = k.n_herst[0], hi = k.n_herst[1], F = dtLog(BED[cfg.bed]) / DT0;
-    function z(v){ return String(v).replace('.', ','); }
-    var bereich = (lo === hi ? z(lo) : z(lo) + ' bis ' + z(hi)), quelle = (k.n_quelle ? k.n_quelle + ' nennt' : 'Hersteller nennt') + ' n = ' + bereich + (k.n_abgeleitet ? ' (aus den Tabellen 75/65/20 und 55/45/20 abgeleitet)' : '');
-    var sp = document.createElement('span'); sp.style.cssText = 'display:block;margin-top:5px;font-weight:500;color:var(--accent)';
-    if(cfg.n >= lo - 0.005 && cfg.n <= hi + 0.005){ sp.style.fontWeight = '400'; sp.style.color = 'var(--muted)'; sp.textContent = 'Exponent n liegt im Herstellerbereich (' + bereich + ').'; }
-    else {
-      var a = (Math.pow(F, cfg.n - lo) - 1) * 100, c = (Math.pow(F, cfg.n - hi) - 1) * 100;
-      var u = Math.min(Math.abs(a), Math.abs(c)), o = Math.max(Math.abs(a), Math.abs(c)), ru = Math.round(u), ro = Math.round(o);
-      sp.textContent = 'Hinweis: ' + quelle + '. Mit n = ' + nTxt() + ' liegt die Leistung bei ' + BED[cfg.bed].t + ' etwa ' + (ru === ro ? ru : ru + ' bis ' + ro) + ' % ' + (a > 0 ? 'zu hoch' : 'zu niedrig') + '. Bitte oben n anpassen.';
-    }
-    el.appendChild(sp);
-  }
   function zeige(){
     if(!last) return;
     var w = Math.round(cvT(last.norm)), b = BED[cfg.bed];
@@ -690,7 +672,6 @@ HK_BOOT.push(function(){
     $('bedinfo').textContent = cfg.bed === 'norm'
       ? 'Normleistung bei ' + b.t
       : 'Bei ' + b.t + ' mit Exponent n = ' + nTxt() + ' · Normleistung ' + fmtE(last.norm) + ' W bei 75/65/20 °C';
-    nHinweis(last.sel.kat);
     document.dispatchEvent(new CustomEvent('heizkoerper:gewaehlt', {detail:{watt:w, norm:last.norm, temperaturen:b.t, exponent:cfg.n, auswahl:last.parts, sel:last.sel}}));
   }
 
@@ -832,7 +813,7 @@ HK_BOOT.push(function(){
         <p class="formula">Q = Q<sub>Norm</sub> · (29,7 / 49,8)<sup>n</sup></p>
         <p>Mit n = <b class="infoN">1,3</b> ergibt das Q = Q<sub>Norm</sub> · <b class="infoF">0,511</b>, also rund <b class="infoP">51</b>&nbsp;% der Normleistung.</p>
         <h3>Was ist der Exponent n?</h3>
-        <p class="small">Der Heizkörperexponent hängt vom Modell ab und steht im Datenblatt des Herstellers. Bei Radiatoren sind etwa 1,25 bis 1,35 üblich, bei Konvektoren oft 1,4 und mehr. Als Standard ist 1,3 eingestellt, bei Konvektoren bitte den Herstellerwert eintragen (steht beim Ergebnis). Du kannst ihn neben dem Schalter ändern.</p>
+        <p class="small">Der Heizkörperexponent hängt vom Modell ab und steht im Datenblatt des Herstellers. Bei Radiatoren sind etwa 1,25 bis 1,35 üblich, bei Konvektoren oft 1,4 und mehr. Als Standard ist 1,3 eingestellt, du kannst ihn neben dem Schalter ändern.</p>
       </div>
       <p class="small">Die Werte stammen aus Herstellerkatalogen. Online-Rechner arbeiten mit allgemeinen Basisdaten und können deshalb leicht abweichen.</p>
     </div>
@@ -949,17 +930,31 @@ HK_BOOT.push(function(){
     return true;
   }
 
-  /* Konvektor: Vorderansicht proportional zu Baulaenge x Bauhoehe (nur unten auf eine lesbare Mindesthoehe begrenzt) */
-  function bildKonv(id, L, H, lblL, lblH){
-    var w=X1-X0, h=Math.round(w*(H||60)/(L||1000)); h=Math.max(14, Math.min(h, 120));
-    var x0=Math.round(265-w/2), yc=Math.round((Y0+Y1)/2), y0=yc-Math.round(h/2), y1=y0+h, s='', i;
+  /* Konvektor / Unterflurkonvektor: Vorderansicht mit begrenztem Seitenverhaeltnis (Hoehe 28 bis 50 % der gezeichneten Laenge),
+     damit Gehaeuse bzw. Kanal erkennbar bleiben; die Massangaben zeigen die echten Werte. Schnitt nutzt dieselbe Hoehe und Lage. */
+  function konvGeom(L, H){
+    var w=X1-X0, r=(H||60)/(L||1000), h=Math.round(w*(0.28+0.22*Math.min(1, r/0.4))), yc=Math.round((Y0+Y1)/2), y0=yc-Math.round(h/2);
+    return {w:w, h:h, y0:y0, y1:y0+h};
+  }
+  function bildKonv(id, g, lblL, lblH){
+    var x0=Math.round(265-g.w/2), w=g.w, y0=g.y0, y1=g.y1, h=g.h, s='', i;
+    var bd='class="body" style="stroke-width:1.6"', th='class="thin" style="stroke-width:1.1"';
     if(id==='konvektor'){
-      s+='<rect class="body" style="stroke-width:1.6" x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="3"/>';
-      for(i=y0+5; i<y1-3; i+=5) s+='<line class="thin" style="stroke-width:1.1" x1="'+(x0+6)+'" y1="'+i+'" x2="'+(x0+w-6)+'" y2="'+i+'" opacity=".6"/>';
+      /* Wandkonvektor: Gehaeuse mit Austrittsgitter oben und Lamellen/Blende darunter */
+      var gh=Math.round(h*0.24);
+      s+='<rect '+bd+' x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="6"/>';
+      s+='<rect '+th+' x="'+(x0+8)+'" y="'+(y0+7)+'" width="'+(w-16)+'" height="'+gh+'" rx="3" opacity=".7"/>';
+      for(i=x0+16; i<x0+w-12; i+=6) s+='<line '+th+' x1="'+i+'" y1="'+(y0+11)+'" x2="'+i+'" y2="'+(y0+7+gh-4)+'" opacity=".6"/>';
+      for(i=y0+gh+18; i<y1-9; i+=7) s+='<line '+th+' x1="'+(x0+16)+'" y1="'+i+'" x2="'+(x0+w-16)+'" y2="'+i+'" opacity=".55"/>';
     } else {
-      /* Rost von oben: Rahmen mit Querstaeben */
-      s+='<rect class="body" style="stroke-width:1.6" x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="2"/>';
-      for(i=x0+8; i<x0+w-4; i+=8) s+='<line class="thin" style="stroke-width:1.6" x1="'+i+'" y1="'+(y0+4)+'" x2="'+i+'" y2="'+(y1-4)+'" opacity=".6"/>';
+      /* Bodenkanal im Laengsschnitt: Fussboden oben, Kanalwanne mit Rost buendig, Konvektor (Lamellen) darunter */
+      s+='<line class="thin" x1="'+(x0-14)+'" y1="'+y0+'" x2="'+(x0+w+14)+'" y2="'+y0+'" stroke-width="3" opacity=".35"/>';
+      s+='<rect '+bd+' x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="3"/>';
+      s+='<rect '+th+' x="'+(x0+4)+'" y="'+(y0+4)+'" width="'+(w-8)+'" height="10" rx="2" opacity=".8"/>';
+      for(i=x0+10; i<x0+w-6; i+=7) s+='<line '+th+' x1="'+i+'" y1="'+(y0+4)+'" x2="'+i+'" y2="'+(y0+14)+'" opacity=".7"/>';
+      var fy=y0+Math.round(h*0.4);
+      s+='<rect '+th+' x="'+(x0+14)+'" y="'+fy+'" width="'+(w-28)+'" height="'+(y1-8-fy)+'" rx="3" opacity=".7"/>';
+      for(i=x0+20; i<x0+w-18; i+=5) s+='<line '+th+' x1="'+i+'" y1="'+(fy+4)+'" x2="'+i+'" y2="'+(y1-12)+'" opacity=".5"/>';
     }
     front.innerHTML=s;
     dims(x0, x0+w, y0, y1, lblL, lblH);
@@ -968,12 +963,12 @@ HK_BOOT.push(function(){
 
   /* Schnitt rechts: Breite waechst mit der Bautiefe in mm */
   var tdim=document.getElementById('tdim'), SX=480, SY0=100, SY1=276, PXMM=0.2;
-  function tiefeDim(xl,xr,mm,lbl){
+  function tiefeDim(xl,xr,mm,lbl,yb){
     if(!tdim) return;
-    var xm=(xl+xr)/2;
-    tdim.innerHTML='<path class="dim" d="M'+xl+' 296 V312 M'+xr+' 296 V312 M'+xl+' 304 H'+xr+'"/>'+
-      '<path class="dim" d="M'+xl+' 304 l6 -3 M'+xl+' 304 l6 3 M'+xr+' 304 l-6 -3 M'+xr+' 304 l-6 3"/>'+
-      '<text class="dimtxt" x="'+xm+'" y="330" text-anchor="middle">'+(mm ? (lbl||'Tiefe')+' '+mm : (lbl||'Tiefe'))+'</text>';
+    var xm=(xl+xr)/2, d=(yb||276)-276;
+    tdim.innerHTML='<path class="dim" d="M'+xl+' '+(296+d)+' V'+(312+d)+' M'+xr+' '+(296+d)+' V'+(312+d)+' M'+xl+' '+(304+d)+' H'+xr+'"/>'+
+      '<path class="dim" d="M'+xl+' '+(304+d)+' l6 -3 M'+xl+' '+(304+d)+' l6 3 M'+xr+' '+(304+d)+' l-6 -3 M'+xr+' '+(304+d)+' l-6 3"/>'+
+      '<text class="dimtxt" x="'+xm+'" y="'+(330+d)+'" text-anchor="middle">'+(mm ? (lbl||'Tiefe')+' '+mm : (lbl||'Tiefe'))+'</text>';
   }
   function wand(){ return '<line class="thin" x1="'+(SX-6)+'" y1="'+(SY0-4)+'" x2="'+(SX-6)+'" y2="'+(SY1+4)+'" stroke-width="3" opacity=".35"/>'; }
   function schnitt(kind, mm, opt){
@@ -1016,21 +1011,25 @@ HK_BOOT.push(function(){
       for(i=0;i<3;i++) s+='<line class="thin" x1="'+(xr+11+i*3)+'" y1="'+(vy-2)+'" x2="'+(xr+11+i*3)+'" y2="'+(vy+11)+'" opacity=".5"/>';
       if(k>0) s+='<rect class="body" style="stroke-width:1.6" x="'+(xl-1)+'" y="'+yC+'" width="'+(w+2)+'" height="8" rx="2.5"/>';
     } else if(kind==='konv' || kind==='ufk'){
-      /* Konvektor / Unterflurkonvektor: Schnitt im gleichen Massstab wie die Bautiefe (0,2 px/mm), Bauhoehe ebenfalls 0,2 px/mm */
-      var kh=Math.max(6, Math.round((opt.h||60)*PXMM)), yb=SY1-40, ky=yb-kh, wk=xl-14;
+      /* Seitenansicht in gleicher Hoehe und Lage wie die Vorderansicht (opt.g); Breite waechst mit der Tiefe, begrenzt */
+      var g=opt.g; w=Math.max(18, Math.min(56, Math.round(mm*0.28))); xr=xl+w;
+      var bd2='class="body" style="stroke-width:1.6"', th2='class="thin" style="stroke-width:1.1"';
       if(kind==='konv'){
-        s='<line class="thin" x1="'+wk+'" y1="'+(yb-120)+'" x2="'+wk+'" y2="'+(yb+8)+'" stroke-width="3" opacity=".35"/>';
-        s+='<path class="thin" d="M'+wk+' '+(ky+Math.min(8,kh/2))+' H'+xl+' M'+wk+' '+(yb-Math.min(8,kh/2))+' H'+xl+'" opacity=".7"/>';
-        s+='<rect class="body" style="stroke-width:1.6" x="'+xl+'" y="'+ky+'" width="'+w+'" height="'+kh+'" rx="2"/>';
-        for(var ly2=ky+4; ly2<yb-2; ly2+=4) s+='<line class="thin" style="stroke-width:1" x1="'+(xl+2)+'" y1="'+ly2+'" x2="'+(xr-2)+'" y2="'+ly2+'" opacity=".55"/>';
+        var wk=xl-14;
+        s='<line class="thin" x1="'+wk+'" y1="'+(g.y0-14)+'" x2="'+wk+'" y2="'+(g.y1+14)+'" stroke-width="3" opacity=".35"/>';
+        [g.y0+16, g.y1-16].forEach(function(y){ s+='<path class="thin" d="M'+wk+' '+y+' H'+xl+' M'+(xl-5)+' '+(y-5)+' V'+(y+5)+'" opacity=".7"/>'; });
+        s+='<rect '+bd2+' x="'+xl+'" y="'+g.y0+'" width="'+w+'" height="'+g.h+'" rx="4"/>';
+        s+='<rect '+th2+' x="'+(xl+3)+'" y="'+(g.y0+5)+'" width="'+(w-6)+'" height="'+Math.round(g.h*0.24)+'" rx="2" opacity=".7"/>';
+        for(var ly2=g.y0+Math.round(g.h*0.24)+14; ly2<g.y1-6; ly2+=6) s+='<line '+th2+' x1="'+(xl+4)+'" y1="'+ly2+'" x2="'+(xr-4)+'" y2="'+ly2+'" opacity=".55"/>';
       } else {
-        /* Bodenkanal: Fussboden (Linie) mit U-Wanne darunter, Rost buendig oben, Konvektor in der Wanne */
-        var fy=yb-kh-10, wall=3;
-        s='<line class="thin" x1="'+(xl-60)+'" y1="'+fy+'" x2="'+(xr+60)+'" y2="'+fy+'" stroke-width="3" opacity=".35"/>';
-        s+='<path class="body" style="stroke-width:1.6;fill:none" d="M'+(xl-4)+' '+fy+' V'+(yb+4)+' H'+(xr+4)+' V'+fy+'"/>';
-        s+='<rect class="body" style="stroke-width:1.6" x="'+(xl+3)+'" y="'+(yb-kh)+'" width="'+(w-6)+'" height="'+kh+'" rx="2"/>';
-        for(var ly3=yb-kh+4; ly3<yb-2; ly3+=4) s+='<line class="thin" style="stroke-width:1" x1="'+(xl+5)+'" y1="'+ly3+'" x2="'+(xr-5)+'" y2="'+ly3+'" opacity=".55"/>';
-        s+='<line class="thin" style="stroke-width:3" x1="'+(xl-4)+'" y1="'+(fy-1)+'" x2="'+(xr+4)+'" y2="'+(fy-1)+'" stroke-dasharray="3 2"/>';
+        /* Bodenkanal im Querschnitt: Fussboden, U-Wanne, Rost oben, Konvektor mit Lamellen */
+        s='<line class="thin" x1="'+(xl-18)+'" y1="'+g.y0+'" x2="'+(xr+18)+'" y2="'+g.y0+'" stroke-width="3" opacity=".35"/>';
+        s+='<path '+bd2+' style="stroke-width:1.6;fill:none" d="M'+xl+' '+g.y0+' V'+g.y1+' H'+xr+' V'+g.y0+'"/>';
+        s+='<rect '+th2+' x="'+(xl+2)+'" y="'+(g.y0+1)+'" width="'+(w-4)+'" height="10" rx="2" opacity=".8"/>';
+        for(var lx=xl+6; lx<xr-3; lx+=5) s+='<line '+th2+' x1="'+lx+'" y1="'+(g.y0+1)+'" x2="'+lx+'" y2="'+(g.y0+11)+'" opacity=".7"/>';
+        var fy2=g.y0+Math.round(g.h*0.4);
+        s+='<rect '+th2+' x="'+(xl+5)+'" y="'+fy2+'" width="'+(w-10)+'" height="'+(g.y1-8-fy2)+'" rx="2" opacity=".7"/>';
+        for(var ly3=fy2+5; ly3<g.y1-10; ly3+=5) s+='<line '+th2+' x1="'+(xl+7)+'" y1="'+ly3+'" x2="'+(xr-7)+'" y2="'+ly3+'" opacity=".5"/>';
       }
     } else if(kind==='rohr'){
       var n=opt.n||3, d=Math.max(3,(w-(n-1))/n);
@@ -1049,7 +1048,7 @@ HK_BOOT.push(function(){
       s+=bar(xl, w, SY0, SY1);
       if(kind==='guss' && w>14) s+='<line class="thin" x1="'+(xl+w/2)+'" y1="'+(SY0+10)+'" x2="'+(xl+w/2)+'" y2="'+(SY1-10)+'" opacity=".4"/>';
     }
-    sect.innerHTML=s; tiefeDim(xl, xr, opt.zeigen ? mm : 0, opt.tl); SY0=alt0; SY1=alt1;
+    sect.innerHTML=s; tiefeDim(xl, xr, opt.zeigen ? mm : 0, opt.tl, opt.g ? opt.g.y1 : 0); SY0=alt0; SY1=alt1;
   }
 
   function hLbl(k){ return (k && k.hoehe_label) || 'Höhe'; }
@@ -1071,7 +1070,8 @@ HK_BOOT.push(function(){
     } else if(k.id==='aluheizkoerper'){
       schnitt('alu', mm||97, {zeigen:!!mm});
     } else if(k.id==='konvektor' || k.id==='unterflurkonvektor'){
-      schnitt(k.id==='konvektor' ? 'konv' : 'ufk', sel.typ ? sel.typ.tiefe_mm : 120, {h:sel.hoehe||(k.id==='konvektor' ? 60 : 90), zeigen:!!sel.typ, tl:k.id==='unterflurkonvektor' ? k.typ_label : ''});
+      var kg=konvGeom(sel.laenge||sel.baulaenge||1000, sel.hoehe||(k.id==='konvektor' ? 60 : 90));
+      schnitt(k.id==='konvektor' ? 'konv' : 'ufk', sel.typ ? sel.typ.tiefe_mm : 120, {g:kg, zeigen:!!sel.typ, tl:k.id==='unterflurkonvektor' ? k.typ_label : ''});
     } else {
       schnitt('bad', 40, {y0:70, y1:288, zeigen:true});   /* Therm Direct: immer 40 mm tief */
     }
@@ -1081,7 +1081,7 @@ HK_BOOT.push(function(){
     else if(sel.baulaenge) L = 'Länge '+String(sel.baulaenge).replace('.', ',');
     else if(sel.glieder) L = sel.glieder+' Glieder';
     else L = 'Länge';
-    if(k.id==='konvektor' || k.id==='unterflurkonvektor') bildKonv(k.id, sel.laenge||sel.baulaenge||0, sel.hoehe||0, L, h);
+    if(k.id==='konvektor' || k.id==='unterflurkonvektor') bildKonv(k.id, kg, L, h);
     else bild(k.id, L, h);
   }
   /* Ausschnitt automatisch auf die Zeichnung zuschneiden, damit sie die Karte ausfuellt (Seitenverhaeltnis 3:2) */
