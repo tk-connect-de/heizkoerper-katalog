@@ -1009,16 +1009,96 @@ HK_BOOT.push(function(){
   var dimsEl=document.getElementById('dims');
   function dims(x0,x1,y0,y1,lbl,lblH){
     if(!dimsEl) return;
-    var xm=(x0+x1)/2, ym=(y0+y1)/2;
+    var xm=(x0+x1)/2, ym=(y0+y1)/2, al=Math.max(3, Math.min(10, Math.round((x1-x0)/3))), ah=Math.round(al*0.4);   /* Pfeilspitzen nie laenger als ein Drittel der Masslinie */
     dimsEl.innerHTML =
       '<path class="dim" d="M'+x0+' '+(y1+20)+' V'+(y1+56)+' M'+x1+' '+(y1+8)+' V'+(y1+56)+'"/>'+
       '<line class="dim" x1="'+x0+'" y1="'+(y1+48)+'" x2="'+x1+'" y2="'+(y1+48)+'"/>'+
-      '<path class="dim" d="M'+x0+' '+(y1+48)+' l10 -4 M'+x0+' '+(y1+48)+' l10 4 M'+x1+' '+(y1+48)+' l-10 -4 M'+x1+' '+(y1+48)+' l-10 4"/>'+
+      '<path class="dim" d="M'+x0+' '+(y1+48)+' l'+al+' -'+ah+' M'+x0+' '+(y1+48)+' l'+al+' '+ah+' M'+x1+' '+(y1+48)+' l-'+al+' -'+ah+' M'+x1+' '+(y1+48)+' l-'+al+' '+ah+'"/>'+
       '<text class="dimtxt" id="lblL" x="'+xm+'" y="'+(y1+72)+'" text-anchor="middle">'+lbl+'</text>'+
       '<path class="dim" d="M'+(x0-4)+' '+y0+' H'+(x0-52)+' M'+(x0-4)+' '+y1+' H'+(x0-52)+'"/>'+
       '<line class="dim" x1="'+(x0-42)+'" y1="'+y0+'" x2="'+(x0-42)+'" y2="'+y1+'"/>'+
       '<path class="dim" d="M'+(x0-42)+' '+y0+' l-4 10 M'+(x0-42)+' '+y0+' l4 10 M'+(x0-42)+' '+y1+' l-4 -10 M'+(x0-42)+' '+y1+' l4 -10"/>'+
       '<text class="dimtxt" transform="translate('+(x0-64)+' '+ym+') rotate(-90)" text-anchor="middle">'+(lblH||'Höhe')+'</text>';
+  }
+  /* Gliederheizkoerper (Guss, Stahl, Stahlrohr, Alu): Vorderansicht als SVG aus Gliedern, gleiche Formen wie die Kachel-Bilder.
+     Hoehe = SY0..SY1 wie die Seitenansicht; Naben bei Guss/Stahl ueber nabenY (identisch zur Seitenansicht).
+     Bis 20 Glieder alle, darueber links 8 und rechts 8 mit Bruchlinie. Teilung je Glied ist Bildmass, kein Massstab. */
+  var GL_PITCH = {gussradiator:36, stahlradiator:26, stahlrohrradiator:15.5, aluheizkoerper:28.5};
+  function aluY(opt){
+    var ah=SY1-SY0, ains=(opt.na && opt.bh) ? Math.round((opt.bh-opt.na)/2*ah/opt.bh) : 10;
+    return [SY0+ains, SY1-ains];
+  }
+  function bildGlieder(id, n, opt, lblL, lblH){
+    var y0=SY0, y1=SY1, H=y1-y0, n0=n||10, brk=n0>20, nz=brk ? 16 : n0, i, s='', f2=function(v){ return Math.round(v*100)/100; };
+    /* Fuge je Art; Koerper geht exakt von x0 bis x1 (letzte Fuge nicht mitgezaehlt). Mit Thermostatkopf rechts (Stahlrohr, Alu)
+       bleibt mindestens 12 Einheiten Abstand zur Wandlinie der Seitenansicht (x = 466): Kopf endet 33 rechts von x1 */
+    var fuF=function(q){ return id==='stahlrohrradiator' ? q*0.2 : (id==='stahlradiator' ? Math.max(2,q*0.12) : (id==='gussradiator' ? Math.max(2,q*0.07) : Math.max(1.5,q*0.05))); };
+    var pn=GL_PITCH[id], G=0, p=pn, mitKopf=(id==='stahlrohrradiator'||id==='aluheizkoerper'), maxW=mitKopf ? 2*(466-12-33-265) : 330;
+    if(brk){ p=Math.min(pn, 330/(16+1.3)); }
+    else p=Math.min(pn, 330/nz);
+    var W, it;
+    for(it=0; it<4; it++){
+      if(brk) G=Math.max(22, Math.round(p*1.3));
+      W=nz*p+G-fuF(p);
+      if(W<=maxW+0.01) break;
+      p*=maxW/W;
+    }
+    var x0=265-W/2, x1=x0+W, fu=fuF(p);
+    var w=p-fu, ny=(id==='gussradiator'||id==='stahlradiator') ? nabenY(opt) : (id==='aluheizkoerper' ? aluY(opt) : [y0+H*0.1, y1-H*0.1]);
+    var bd='class="body" style="stroke-width:1.6"', th='class="thin" style="stroke-width:1.1"', cn='class="thin" style="stroke-width:1.1;fill:currentColor;fill-opacity:.1"';
+    var xs=[]; for(i=0;i<nz;i++) xs.push(f2(x0 + i*p + (brk && i>=8 ? G : 0)));
+    /* Verbinder (Naben/Kragen) zwischen den Gliedern, hinter den Gliedern */
+    if(id!=='aluheizkoerper'){
+      var ch=(id==='stahlrohrradiator') ? 11 : 15;
+      for(i=0;i<nz-1;i++){ if(brk && i===7) continue; ny.forEach(function(y){ s+='<rect '+cn+' x="'+f2(xs[i]+w-1)+'" y="'+f2(y-ch/2)+'" width="'+f2(fu+2)+'" height="'+ch+'"/>'; }); }
+    }
+    for(i=0;i<nz;i++){
+      var x=xs[i];
+      if(id==='gussradiator'){
+        s+='<rect '+bd+' x="'+x+'" y="'+y0+'" width="'+f2(w)+'" height="'+H+'" rx="'+f2(Math.min(w*0.42,15))+'"/>';
+        if(w>=20) s+='<rect '+th+' x="'+f2(x+w*0.2)+'" y="'+f2(y0+H*0.22)+'" width="'+f2(w*0.6)+'" height="'+f2(H*0.56)+'" rx="'+f2(w*0.3)+'" opacity=".6"/>';
+        if(w>=12) ny.forEach(function(y){ s+='<line '+th+' x1="'+f2(x+w*0.18)+'" y1="'+f2(y)+'" x2="'+f2(x+w*0.82)+'" y2="'+f2(y)+'" opacity=".6"/>'; });
+      } else if(id==='stahlradiator'){
+        s+='<rect '+bd+' x="'+x+'" y="'+y0+'" width="'+f2(w)+'" height="'+H+'" rx="'+f2(Math.min(5,w*0.35))+'"/>';
+        if(w>=10) s+='<line '+th+' x1="'+f2(x+w/2)+'" y1="'+f2(y0+H*0.06)+'" x2="'+f2(x+w/2)+'" y2="'+f2(y1-H*0.06)+'" opacity=".6"/>';
+      } else if(id==='stahlrohrradiator'){
+        s+='<rect '+bd+' x="'+x+'" y="'+y0+'" width="'+f2(w)+'" height="'+H+'" rx="'+f2(w/2)+'"/>';
+        if(w>=8) s+='<line '+th+' x1="'+f2(x+w*0.3)+'" y1="'+f2(y0+8)+'" x2="'+f2(x+w*0.3)+'" y2="'+f2(y1-8)+'" opacity=".5"/>';
+      } else {
+        s+='<rect '+bd+' x="'+x+'" y="'+y0+'" width="'+f2(w)+'" height="'+H+'" rx="3"/>';
+        s+='<line class="thin" style="stroke:#5c5c5c;stroke-width:2.2" x1="'+f2(x+w)+'" y1="'+f2(y0+4)+'" x2="'+f2(x+w)+'" y2="'+f2(y1-4)+'"/>';
+        ny.forEach(function(y){ s+='<line '+th+' x1="'+f2(x+3)+'" y1="'+f2(y)+'" x2="'+f2(x+w-3)+'" y2="'+f2(y)+'" opacity=".5"/>'; });
+      }
+    }
+    /* Zubehoer wie im Kachel-Bild: Naben links (Guss, Stahl), Thermostatkopf und Anschluesse rechts (Stahlrohr, Alu) */
+    if(id==='gussradiator'||id==='stahlradiator') ny.forEach(function(y){
+      s+='<circle '+bd+' cx="'+f2(xs[0]-0.5)+'" cy="'+f2(y)+'" r="7.5"/>';
+      if(id==='gussradiator') s+='<circle '+th+' cx="'+f2(xs[0]-0.5)+'" cy="'+f2(y)+'" r="3.8" opacity=".7"/>';
+    });
+    function kopf(xa, ya){
+      var o='<rect '+bd+' x="'+f2(xa)+'" y="'+f2(ya)+'" width="12" height="9" rx="2"/><rect '+bd+' x="'+f2(xa+10)+'" y="'+f2(ya-9)+'" width="24" height="26" rx="6"/>';
+      for(var j=0;j<3;j++) o+='<line '+th+' x1="'+(xa+18+j*5)+'" y1="'+f2(ya-4)+'" x2="'+(xa+18+j*5)+'" y2="'+f2(ya+12)+'" opacity=".5"/>';
+      return o;
+    }
+    if(id==='stahlrohrradiator'){
+      s+=kopf(x1-1, y0+H*0.09);
+      (nz>1 ? [xs[nz-1]+w/2, xs[nz-2]+w/2] : [xs[0]+w/2]).forEach(function(cx){ s+='<rect '+bd+' x="'+f2(cx-4)+'" y="'+f2(y1-2)+'" width="8" height="15" rx="2"/>'; });
+    }
+    if(id==='aluheizkoerper'){
+      s+=kopf(x1-1, ny[0]-4.5);   /* mittig auf Nabenhoehe */
+      s+='<rect '+bd+' x="'+f2(x1-1)+'" y="'+f2(ny[1]-5)+'" width="14" height="10" rx="2"/><rect '+bd+' x="'+f2(x1+12)+'" y="'+f2(ny[1]-8)+'" width="9" height="16" rx="3"/>';
+    }
+    /* Bruchlinie: zwei Zickzacklinien in der Luecke */
+    if(brk){
+      [xs[7]+w+4, xs[8]-4].forEach(function(bx){
+        var d='M'+f2(bx)+' '+(y0-8), st=22, k=0;
+        for(var yy=y0-8; yy<y1+8; yy+=st){ k++; d+=' L'+f2(bx+(k%2?4:-4))+' '+f2(Math.min(yy+st, y1+8)); }
+        s+='<path class="thin" style="stroke-width:2.2" d="'+d+'"/>';
+      });
+    }
+    front.innerHTML='<g style="color:#808080">'+s+'</g>';   /* Linienfarbe grau wie die Bilder (Strich = currentColor) */
+    dims(x0, x1, y0, y1, lblL, lblH);
+    var cp=document.getElementById('callpos'); if(cp) cp.setAttribute('transform','translate('+Math.round(265-332)+' '+(y0-82)+')');
   }
   function bild(id, lblL, lblH){
     var b=BILD[id]; if(!b) return false;
@@ -1237,9 +1317,10 @@ HK_BOOT.push(function(){
     if(k.id==='badheizkoerper') L = sel.breite ? 'Breite '+sel.breite : 'Breite';
     else if(sel.laenge) L = 'Länge '+sel.laenge;
     else if(sel.baulaenge) L = 'Länge '+String(sel.baulaenge).replace('.', ',');
-    else if(sel.glieder) L = sel.glieder+' Glieder';
+    else if(sel.glieder) L = sel.glieder+(sel.glieder===1 ? ' Glied' : ' Glieder');
     else L = 'Länge';
     if(k.id==='konvektor' || k.id==='unterflurkonvektor') bildKonv(k.id, kg, L, h);
+    else if(GL_PITCH[k.id]) bildGlieder(k.id, sel.glieder||0, {bh:sel.hoehe||0, na:(k.nabenabstand && sel.hoehe) ? k.nabenabstand[String(sel.hoehe)] : 0}, L, h);
     else bild(k.id, L, h);
   }
   /* Ausschnitt automatisch auf die Zeichnung zuschneiden, damit sie die Karte ausfuellt (Seitenverhaeltnis 3:2) */
