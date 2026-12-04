@@ -38,15 +38,11 @@
     margin:0; color:var(--ink); min-height:100vh;
     font:16px/1.5 "Plus Jakarta Sans","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   }
-  /* Hintergrund als feste Ebene hinter der Seite: bleibt beim Federn am iPhone stehen und ragt oben/unten
-     ueber den Bildschirm hinaus, dadurch kein sichtbarer Uebergang beim Ueberscrollen */
   body::after{content:"";position:fixed;left:0;right:0;top:-140px;bottom:-140px;z-index:-1;pointer-events:none;
     background:
       radial-gradient(900px 520px at 12% 132px, rgba(255,255,255,.95), transparent 62%),
       radial-gradient(700px 500px at 100% calc(100% - 140px), rgba(47,123,232,.28), transparent 60%),
       linear-gradient(165deg,var(--bg1),var(--bg1) 9%,var(--bg2) 55%,var(--bg3) 91%,var(--bg3))}
-  /* Handy: Safari fuellt Statusleiste oben und Bereich unter der Leiste unten einfarbig mit der html-Farbe.
-     Deshalb beginnt und endet der Verlauf genau in dieser Farbe, so ist keine Kante sichtbar. */
   @media (max-width:880px){
     html{background:#e9f1fc}
     body::after{top:0;bottom:0;background:
@@ -60,7 +56,6 @@
       radial-gradient(700px 500px at 100% 100%, rgba(47,123,232,.35), transparent 60%),
       linear-gradient(165deg,var(--bg1),var(--bg2) 55%,var(--bg3)); background-attachment:fixed; }
   }
-  /* feines Bauplan-Raster */
   body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
     background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
     background-size:56px 56px; mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%);
@@ -94,14 +89,14 @@
   .cta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 18px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:600;letter-spacing:.01em}
   .cta i{font-style:normal;transition:transform .18s}
   .result:hover .cta i{transform:translateX(4px)}
-  .summary{margin:14px 4px 0;color:color-mix(in srgb,var(--muted) 75%,var(--ink));font-size:14px;min-height:22px}   /* liegt auf dem Verlauf: Kontrast mind. 4,5:1 */
+  .summary{margin:14px 4px 0;color:color-mix(in srgb,var(--muted) 75%,var(--ink));font-size:14px;min-height:22px}   
   .row{display:flex;gap:8px;margin-top:10px}
   button{font:inherit;cursor:pointer}
   .ghost:disabled{opacity:.45;cursor:not-allowed}
   .ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 16px;font-size:14px;transition:border-color .15s,background .15s}
   .ghost.ok{border-color:var(--accent);color:var(--accent)}
   .ft{margin-top:72px;padding:22px 4px 8px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-  .ft{--muted:#344866}   /* Fussbereich liegt auf dem dunkelsten Teil des Verlaufs: mehr Kontrast */
+  .ft{--muted:#344866}   
   .ft-glow{display:none}
   .ft-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
   .ft-mark{display:inline-flex;align-items:flex-end;gap:12px;--lh:34px}
@@ -140,7 +135,6 @@
   .stat b{display:block;font-size:34px;font-weight:300;letter-spacing:-.03em;line-height:1.1}
   .stat span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
-  /* Glas-Balken und Kugel (Radiator-Säulen) */
   .visual{position:relative;min-height:520px;border-radius:36px;overflow:hidden;
     background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1));border:1px solid var(--line);box-shadow:var(--shadow)}
   @media (prefers-color-scheme: dark) and (min-width:100000px){ .visual{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))} }
@@ -168,7 +162,6 @@
     .top{margin-bottom:20px}
   }
 
-  /* Dialog */
   .overlay{position:fixed;inset:0;background:var(--overlay);display:none;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto;z-index:20}
   .overlay.open{display:flex;animation:fade .18s ease}
   @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -199,7 +192,6 @@
   .foot{margin-top:46px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   #nodata[hidden]{display:none !important}
   #nodata:not([hidden]){display:flex}
-  /* Technische Zeichnung statt Glas-Optik */
   :root{--bp-fill:#ffffff}
   @media (prefers-color-scheme: dark) and (min-width:100000px){ :root{--bp-fill:rgba(255,255,255,.06)} }
   .sphere,.bars,.visual figcaption{display:none}
@@ -230,13 +222,11 @@
   .bp .thin{stroke:currentColor;fill:none;stroke-width:1.3}
   .bp .dim{stroke:var(--accent);fill:none;stroke-width:1.3}
   .bp .dimtxt{fill:var(--accent);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-  @media (max-width:560px){ .bp .dimtxt{font-size:16px;letter-spacing:.06em} }   /* Handy: Zeichnung wird auf ca. 0,6 skaliert, Masszahlen bleiben mit ca. 9 px lesbar */
+  @media (max-width:560px){ .bp .dimtxt{font-size:16px;letter-spacing:.06em} }   
   .bp #callout{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
   .bp #callout.on{opacity:1;transform:none}
   @media (max-width:880px){ .visual{order:2} }
   @media (min-width:881px){ .visual{align-self:start;justify-self:end;width:100%} }
-  /* Grosse Bildschirme: ganze Seite stufenweise groesser, damit nichts verloren wirkt */
-  /* abgestimmt: 1877 px Bildschirm bei 100 % soll aussehen wie vorher bei 90 % Browser-Zoom (0,9 x 1,16 = 1,04) */
   @media (min-width:1700px){ .page{zoom:1.04} }
   @media (min-width:2100px){ .page{zoom:1.12} }
   @media (min-width:2500px){ .page{zoom:1.22} }
@@ -251,7 +241,6 @@
     .chips{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
     .chip{padding:10px 10px;min-width:0}
   }
-  /* Barrierefreiheit: sichtbarer Fokus (mind. 3:1), Feldrahmen (mind. 3:1), Fehler am Feld, reduzierte Bewegung */
   :root{--field:#667a96;--err:#b3261e}
   *:focus-visible{outline:3px solid var(--accent) !important;outline-offset:2px}
   .num input:focus-visible{outline:0 !important}
@@ -384,7 +373,6 @@ window.HK_BOOT = [];
 window.HK_CONFIG = { url: 'https://gumeefbrenrydudoebar.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1bWVlZmJyZW5yeWR1ZG9lYmFyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNDA4OTYsImV4cCI6MjExMDcxNjg5Nn0.eroqQzmHX7tQt5idh4d4b6NutgPNoLnn5dmwG6fCaVw' };
 </script>
 <script>
-/* Dialog-Helfer: Tab bleibt im Dialog, Hintergrund wird waehrend des Dialogs inaktiv (inert) */
 window.hkModal = {
   focusables: function(root){
     return [].filter.call(root.querySelectorAll('a[href],button,input,select,textarea,[tabindex]'), function(el){
@@ -410,30 +398,26 @@ HK_BOOT.push(function(){
   var DATA = window.HEIZKOERPER;
   if(!DATA){ var nd = document.getElementById('nodata'); if(nd) nd.hidden = false; return; }
   var $ = function(id){return document.getElementById(id)};
-  var sel = {};      // kat, typ, hoehe, laenge, breite
+  var sel = {};
   var step = 'kat';
   var hist = [];
 
   function fmt(n){ return Number(n).toLocaleString('de-DE', {maximumFractionDigits:1}); }
-  function fmtE(n){ return String(Math.round(Number(n))); }   /* Endwerte: ganze Watt, ohne Tausenderpunkt */
-  /* Umrechnung nach DIN EN 442 (logarithmische Uebertemperatur) */
+  function fmtE(n){ return String(Math.round(Number(n))); }   
   var BED = { norm:{t:'75/65/20 °C', vl:75, rl:65, ti:20}, wp:{t:'55/45/20 °C', vl:55, rl:45, ti:20} };
   function dtLog(b){ return (b.vl - b.rl) / Math.log((b.vl - b.ti) / (b.rl - b.ti)); }
   var DT0 = dtLog(BED.norm), cfg = {bed:'norm', n:1.3}, last = null;
   try{ var gs = JSON.parse(localStorage.getItem('hk_cfg') || 'null'); if(gs && BED[gs.bed]) cfg.bed = gs.bed; if(gs && gs.n >= 1 && gs.n <= 2) cfg.n = gs.n; }catch(e){}
   function faktor(){ return cfg.bed === 'norm' ? 1 : Math.pow(dtLog(BED[cfg.bed]) / DT0, cfg.n); }
-  function cvG(w){ return w == null ? w : (cfg.bed === 'norm' ? w : Math.round(w * faktor() * 10) / 10); }   /* je Glied, 1 Nachkommastelle */
-  function cvT(w){ return w == null ? w : (cfg.bed === 'norm' ? w : Math.round(w * faktor())); }             /* Gesamtleistung, ganze Watt */
+  function cvG(w){ return w == null ? w : (cfg.bed === 'norm' ? w : Math.round(w * faktor() * 10) / 10); }   
+  function cvT(w){ return w == null ? w : (cfg.bed === 'norm' ? w : Math.round(w * faktor())); }             
   function nTxt(){ return String(cfg.n).replace('.', ','); }
   function katAvail(k){ return k.status !== 'folgt'; }
 
-  /* ---------- Zeichnungen (eigene Strichzeichnungen, viewBox 120 x 80) ---------- */
   var HEAD = '<svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   var TINT = 'style="fill:var(--accent);fill-opacity:.16"';
   var TINT2 = 'style="fill:var(--accent);fill-opacity:.32"';
 
-  // Flachheizkörper, Vorderansicht: Platte mit senkrechten Sicken, Ventil unten rechts
-  // Flachheizkörper: in Paint nach Foto gezeichnet (PNG, als Data-URI eingebettet)
   function iconFlach(){ return '<img class="pimg" alt="" src="data:image/png;base64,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">'; }
   function iconFlachSvg(){
     var s = HEAD;
@@ -444,9 +428,7 @@ HK_BOOT.push(function(){
     s += '<rect x="93" y="66" width="9" height="6" rx="1.5"/><rect x="95" y="72" width="5" height="4" rx="1" '+TINT2+'/>';
     return s + '</svg>';
   }
-  // Typ-Symbol: Schnitt von oben. Wand links, Platten (Balken), Konvektorlamellen (Zickzack), Verkleidung rechts
   function iconTyp(p, k){
-    /* gleicher Aufbau wie die Seitenansicht: Wand links, Platten (P) und Konvektoren (K) */
     var s = '', x = 28, i, j, seq = [], gaps = Math.max(0, p-1), inGap = [], pw = 7, kw = 10;
     if(p === 1){ if(k) seq.push('K'); seq.push('P'); }
     else {
@@ -464,7 +446,6 @@ HK_BOOT.push(function(){
     var dx = ((120 - (endX - 18)) / 2 - 18).toFixed(1);
     return HEAD + '<g transform="translate('+dx+' 0)">' + s + '</g></svg>';
   }
-  // Gussradiator: schlanke Glieder mit Rippen oben und unten
   function iconGuss(){
     var s = HEAD, i, j, x;
     for(i=0;i<5;i++){
@@ -478,7 +459,6 @@ HK_BOOT.push(function(){
     }
     return s + '</svg>';
   }
-  // Stahlrohrradiator: Glieder aus je drei schlanken Rohren, Sammelkragen oben und unten
   function iconStahlrohr(){
     var s = HEAD, g, t, x0;
     for(g=0;g<4;g++){
@@ -490,23 +470,17 @@ HK_BOOT.push(function(){
     }
     return s + '</svg>';
   }
-  // Stahlradiator: glatte Stahlglieder mit gepresster Fläche
-  // Stahlradiator: in Paint nach Foto gezeichnet (PNG, als Data-URI eingebettet)
   function iconStahl(){ return '<img class="pimg" alt="" src="data:image/png;base64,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">'; }
   function iconStahlSvg(){
-    // 3D-Schrägansicht: sechs Stahlplatten mit Materialdicke, nach hinten kleiner, vorn Rinne + zwei Anschlussmuttern
     var s = HEAD, i, x, y, sc;
     s += '<ellipse cx="58" cy="76" rx="44" ry="3" style="fill:var(--ico);fill-opacity:.12" stroke="none"/>';
     for(i=5;i>=0;i--){
       sc = 1 - 0.025*i;
       x = 8 + i*12.8; y = 23 - i*2.9 + 27*(1-sc);
       s += '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') skewY(-10) scale('+sc.toFixed(3)+')" stroke-width="'+(i===0?2:1.5)+'">';
-      // Materialdicke: versetzte, dunklere Kante hinter der Fläche (oben + rechts)
       s += '<rect x="3.6" y="-2" width="30" height="54" rx="5" style="fill:var(--accent);fill-opacity:.4"/>';
-      // Fläche
       s += '<rect width="30" height="54" rx="5" style="fill:var(--card)"/>';
       s += '<rect width="30" height="54" rx="5" '+TINT+'/>';
-      // gepresste Rinne (Prägung) mit Echo-Linie
       s += '<rect x="6.5" y="12" width="13" height="30" rx="6" stroke-width="1.2" opacity=".65"/>';
       s += '<rect x="9.3" y="15" width="7.4" height="24" rx="3.7" stroke-width="1" opacity=".35"/>';
       if(i === 0){
@@ -521,8 +495,6 @@ HK_BOOT.push(function(){
     }
     return s + '</svg>';
   }
-  // Handtuchheizkörper: zwei Seitenrohre, mehrere Querrohre
-  // Handtuchheizkörper: in Paint nach Foto gezeichnet (PNG, als Data-URI eingebettet)
   function iconBad(){ return '<img class="pimg" alt="" src="data:image/png;base64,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">'; }
   function iconBadSvg(){
     var s = HEAD, i;
@@ -545,7 +517,6 @@ HK_BOOT.push(function(){
     return iconFlach();
   }
 
-  /* ---------- Dialog-Ablauf ---------- */
   function announce(){ document.dispatchEvent(new CustomEvent('heizkoerper:schritt', {detail: sel})); }
   function go(next){ hist.push(step); step = next; announce(); render(); }
   var opener = null;
@@ -561,7 +532,6 @@ HK_BOOT.push(function(){
     document.dispatchEvent(new CustomEvent('heizkoerper:schritt', {detail: last ? last.sel : null}));
     if(war){ var o = (opener && document.contains(opener)) ? opener : $('watt'); opener = null; o.focus(); }
   }
-  /* nach jedem Schrittwechsel: Fokus auf das erste Auswahlelement (oder Schliessen), nie auf body */
   function fokus(){
     if(!$('overlay').classList.contains('open')) return;
     var a = document.activeElement;
@@ -644,7 +614,7 @@ HK_BOOT.push(function(){
       if(mk.length === 1){ sel.merk = Number(mk[0]); sel.wGlied = rowM[mk[0]]; step = 'glieder'; announce(); return render(); }
       Object.keys(rowM).map(Number).sort(function(a,b){return a-b}).forEach(function(v){
         var w = rowM[String(v)];
-        if(w == null) return;   /* nicht lieferbar: gar nicht anzeigen */
+        if(w == null) return;   
         var sj = k.saeulen_je_tiefe && k.saeulen_je_tiefe[String(v)];
         var lbl = sj ? sj+' Säulen' : (k.merkmal==='saeulen' ? v+' Säulen' : v+' mm');
         var sub = (w==null ? 'nicht verfügbar' : fmt(cvG(w))+' W / Glied') + (sj ? ' · Tiefe '+v+' mm' : '');
@@ -667,10 +637,9 @@ HK_BOOT.push(function(){
         + '<div class="row"><button type="button" class="ghost" id="glok" style="border-color:var(--accent);color:var(--accent);font-weight:600">Übernehmen</button></div>';
       body.appendChild(box);
       var mode = 1, inp = $('gl'), bl = $('bl'), tl = $('tl');
-      /* Dezimalzahl mit Komma oder Punkt; alles andere zaehlt als ungueltig (0) */
       function num(el){ var s = String(el.value).trim(); return /^\d+([.,]\d+)?$/.test(s) ? parseFloat(s.replace(',', '.')) : 0; }
       function teil(){ var t = num(tl); return (t > 0 && t < 10) ? t * 10 : t; }
-      var GMAX = 200;   /* mehr Glieder hat kein realer Heizkörper */
+      var GMAX = 200;   
       function count(){
         var n;
         if(mode === 1){ var s = String(inp.value).trim(); n = /^\d+$/.test(s) ? Number(s) : 0; }
@@ -716,7 +685,7 @@ HK_BOOT.push(function(){
       var arr = sel.typ.hoehen[String(sel.hoehe)], c2 = document.createElement('div'); c2.className='chips';
       sel.typ.laengen_mm.forEach(function(L, i){
         var w = arr[i];
-        if(w == null) return;   /* nicht lieferbar: gar nicht anzeigen */
+        if(w == null) return;   
         c2.appendChild(chipBtn(L+' mm', w==null ? 'nicht lieferbar' : fmtE(cvT(w))+' W', function(){ sel.laenge = L; finish(w); }, w==null));
       });
       body.appendChild(c2); return;
@@ -726,7 +695,7 @@ HK_BOOT.push(function(){
       var row = k.hoehen[String(sel.hoehe)], c3 = document.createElement('div'); c3.className='chips';
       Object.keys(row).map(Number).sort(function(a,b){return a-b}).forEach(function(b){
         var w = row[String(b)];
-        if(w == null) return;   /* kein Wert: gar nicht anzeigen */
+        if(w == null) return;   
         c3.appendChild(chipBtn(b+' mm', w==null ? 'kein Wert' : fmtE(cvT(w))+' W', function(){ sel.breite = b; finish(w); }, w==null));
       });
       body.appendChild(c3); return;
@@ -760,14 +729,13 @@ HK_BOOT.push(function(){
     zeige();
   }
 
-  /* Auslegung umschalten: 75/65/20 oder 55/45/20, Exponent n */
   var nIn = $('nexp');
   function cfgUI(){
     [].forEach.call(document.querySelectorAll('#cond .segb'), function(x){ var on = x.getAttribute('data-bed') === cfg.bed; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
     nIn.disabled = cfg.bed === 'norm';
     $('cond').classList.toggle('isnorm', cfg.bed === 'norm');
     var pl = document.querySelector('.pl-lang'); if(pl) pl.textContent = 'DIN EN 442 · ' + BED[cfg.bed].t;
-    var ib = $('infoBtn'); if(ib) ib.setAttribute('aria-label', 'DIN EN 442 · ' + BED[cfg.bed].t + ', Info');   /* sichtbarer Text muss im Namen stehen (WCAG 2.5.3) */
+    var ib = $('infoBtn'); if(ib) ib.setAttribute('aria-label', 'DIN EN 442 · ' + BED[cfg.bed].t + ', Info');   
     var wp = cfg.bed !== 'norm', fWp = Math.pow(dtLog(BED.wp) / DT0, cfg.n);
     [].forEach.call(document.querySelectorAll('.info .v-norm'), function(x){ x.hidden = wp; });
     [].forEach.call(document.querySelectorAll('.info .v-wp'), function(x){ x.hidden = !wp; });
@@ -780,7 +748,6 @@ HK_BOOT.push(function(){
   function setBed(x, fokusieren){ cfg.bed = x.getAttribute('data-bed'); cfgUI(); zeige(); if(fokusieren) x.focus(); }
   segs.forEach(function(x, i){
     x.addEventListener('click', function(){ setBed(x, false); });
-    /* Radiogruppe: Pfeiltasten wechseln und waehlen, nur das gewaehlte Element ist per Tab erreichbar (roving tabindex) */
     x.addEventListener('keydown', function(e){
       var j = -1, n = segs.length;
       if(e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
@@ -791,7 +758,6 @@ HK_BOOT.push(function(){
       e.preventDefault(); setBed(segs[j], true);
     });
   });
-  /* Exponent n: gueltig 1 bis 2 (Komma oder Punkt), Fehler direkt am Feld */
   var nErr = $('nerr');
   function nParse(s){ s = String(s).trim(); return /^\d+([.,]\d+)?$/.test(s) ? parseFloat(s.replace(',', '.')) : NaN; }
   function nMeld(msg, ungueltig){
@@ -826,11 +792,9 @@ HK_BOOT.push(function(){
     var FLOW = ['kat','typ','hoehe','merkmal','breite','laenge','glieder'], KEYS = {kat:['kat'], typ:['typ'], hoehe:['hoehe'], merkmal:['merk','wGlied'], breite:['breite'], laenge:['laenge'], glieder:['glieder','baulaenge','teilung']};
     FLOW.slice(FLOW.indexOf(prev)).forEach(function(s){ KEYS[s].forEach(function(key){ delete sel[key]; }); });
     step = prev; render();
-    /* Zeichnung rechts auf den Stand nach dem Zurueckgehen bringen */
     document.dispatchEvent(new CustomEvent('heizkoerper:schritt', {detail: sel.kat ? sel : null}));
   });
-  $('reset').addEventListener('click', function(e){ e.stopPropagation(); $('watt').value=''; delete $('watt').dataset.value; $('summary').textContent=''; $('bedinfo').textContent=''; delete $('watt').dataset.norm; last = null; $('reset').hidden=true; $('cpyW').hidden=true; $('ctatx').textContent='Heizkörper wählen'; $('watt').focus(); /* Fokus nicht verlieren, wenn die Schaltfläche verschwindet */ });
-  /* Kopier-Symbol im Ergebnisfeld: kopiert nur die Watt-Zahl */
+  $('reset').addEventListener('click', function(e){ e.stopPropagation(); $('watt').value=''; delete $('watt').dataset.value; $('summary').textContent=''; $('bedinfo').textContent=''; delete $('watt').dataset.norm; last = null; $('reset').hidden=true; $('cpyW').hidden=true; $('ctatx').textContent='Heizkörper wählen'; $('watt').focus();  });
   var cpyT = null;
   $('cpyW').addEventListener('click', function(e){
     e.stopPropagation();
@@ -849,7 +813,6 @@ HK_BOOT.push(function(){
   var aktiv = D.kategorien.filter(function(k){ return k.status !== 'folgt'; }).length;
   el.innerHTML = '<div class="stat"><b>' + aktiv + '</b><span>Heizkörperarten</span></div>';
 });
-/* Handy: "Heizkörperarten" unter die technische Bemaßung setzen, am Desktop zurück unter "Zurücksetzen" */
 (function(){
   var st = document.getElementById('stats'), vis = document.querySelector('.visual'), row = document.querySelector('.copy .row');
   if(!st || !vis || !row || !window.matchMedia) return;
@@ -879,7 +842,7 @@ HK_BOOT.push(function(){
     if(!v||!r) return;
     v.style.height=''; v.style.marginTop='';
     if(window.innerWidth<=880) return;
-    var z=v.currentCSSZoom||1;   /* bei .page{zoom} liefert getBoundingClientRect Bildschirm-Pixel */
+    var z=v.currentCSSZoom||1;   
     var top=v.getBoundingClientRect().top/z, bot=r.getBoundingClientRect().bottom/z, H=Math.min(400,bot-top);
     if(H>200){ v.style.height=H+'px'; v.style.marginTop=(bot-top-H)+'px'; }
   }
@@ -920,7 +883,7 @@ HK_BOOT.push(function(){
 <style>
   button.pill{font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,color .15s,box-shadow .15s}
   button.pill:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--shadow-sm)}
-  #infoBtn i::before{content:"i"}   /* Symbol per CSS: sichtbarer Text der Schaltfläche = zugänglicher Name (WCAG 2.5.3) */
+  #infoBtn i::before{content:"i"}   
   button.pill i{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font-size:10px;letter-spacing:0;text-transform:none;font-weight:700}
   .info{color:var(--ink);line-height:1.55;font-size:15px}
   .info .lead2{font-size:17px;color:var(--ink);margin:6px 0 18px}
@@ -940,7 +903,7 @@ HK_BOOT.push(function(){
     .info .kv div{padding:10px 4px;border-radius:14px}
     .info .kv b{font-size:20px}
     .info .kv span{display:block;font-size:10px;letter-spacing:.08em}
-    .info .kv span em{display:none}   /* Handy: nur "Vorlauf", "Rücklauf", "Raum" */
+    .info .kv span em{display:none}   
     .info .formula{font-size:16px;padding:12px}
   }
 </style>
@@ -995,13 +958,8 @@ HK_BOOT.push(function(){
   }
   function sectTubes(n,r){ var s='', c0=480+r, step=(n>1)?(44-2*r)/(n-1):0; for(var i=0;i<n;i++) s+=bar(Math.round(c0+i*step-r),2*r,100,276); return s; }
 
-  /* Bild je Heizkörperart (Seitenverhältnis Breite/Höhe der Bilder) */
-  /* rand = Koerperkanten im PNG (Pixel; l/t einschliesslich, r/b ausschliesslich): ohne Ventil, Stopfen, Anschlussrohre, Fuesse und
-     Naben-Ueberstaende. Gussradiator: Unterkante bleibt die Bildunterkante inkl. Fuss (b:191), weil die Bauhoehe laut Quelle nicht
-     belegt ohne Fuesse gilt (Koerper ohne Fuss waere b:183). */
   var BILD = {
     flachheizkoerper:  {src:'data:image/png;base64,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', r:342/206, pw:342, ph:206, rand:{l:3,  r:306, t:0, b:187}},
-    /* Hygieneausfuehrung (Typ 10, 20, 30; konvektoren 0): glatte Plattenkante oben, ohne Abdeckgitter und Seitenblenden; gleicher rand-Rahmen */
     flach_hygiene:     {src:'data:image/png;base64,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',   r:342/206, pw:342, ph:206, rand:{l:3,  r:306, t:0, b:187}},
     stahlradiator:     {src:'data:image/png;base64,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', r:295/183, pw:295, ph:183, rand:{l:12, r:295, t:0, b:183}},
     stahlrohrradiator: {src:'data:image/png;base64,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YeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekIyIUDhwGDk91RzoiQuHAYeDwVHekY0Gonzd7L+7v73+PA0cDh6eoo+RAO7Zw4MDhKeqoN9CuXbu2un379nrduHHjTG8MjiNweHB4sjmGigNt2q9qBg4PDg8Oz+vgGBhoHtWvagYODw4PDs9f7RgYaB7Vr2oGDg8ODw7PX+0YGGge1a9qBg4PDg8Oz1/tGF7XgXbv3r15Sb4Jqmbg8ODw4PC8Do7hdR1oCvUmqFoP1a9qPVS/qvVQ/arWQ/WrWg/Vr2o9VL+q9VD9qtZD9ataD9Wvaj1Uv6r1UP2q1kP1q1oP1a9qPVS/qvWw/oGB5lH9qtZD9ataD9Wvaj1Uv6r1UP2q1kP1q1oP1a9qPVS/qvVQ/arWQ/WrWg/Vr2o9VL+q9VD9qtZD9ataD+sfGGge1a9qPVS/qvVQ/arWQ/WrWg/Vr2o9VL+q9VD9qtZD9ataD9Wvaj1Uv6r1UP2q1kP1q1oP1a9qPVS/qvWw/oGB5lH9qtZD9ataD9Wvaj1Uv6r1UP2q1kP1q1oP1a9qPVS/qvVQ/arWQ/WrWg/Vr2o9VL+q9VD9qtZD9ataD+sfKg60W7durf+7rXbVMQ4cDRyeio6h4kBTCwcOHJ6ijpID7fG4DjbrEQ4cDRyeoo6SA+1lKBw4DBye6o50RITCgcPA4anuSIeFunv37vz4JQcHB8dC4cBh4PBUd6Rjf3//XDvIK1euzI9fcufOHQt1FQeOOTg81R3pGA/u3c1Brp4+fTrP4Hjx4sU6/Kb/Qxw4puDw/B0cKRmO7jO+nsA9Jqeczy5cuPA2DhxTcHj+V46bN2+uv9+y9fDhw/UA2sUxnqX9Z1zOMd9/kiMdY6D3Nwe7/oLw8PDQhWnhJoFWY//HOHDg+P85Ll269M5Y+7f9+3x99tlnqz/++GOro+0faw/m+6b7nzx5cuJxpGXYfEHYVju1bFcRt2ndvjBs9yGfhP12vtfA4cHhweFZ4hgmw6hd/d/22rL6OLS2OnbZf/ny5dWnn3661ZGevb29D4ajC++mIWw9G6fzJ/M9c3B4cHhweM7i2OxZD5x2FjXn+fPnLwfiuP9w7jjl/q3H8Vowfj5+awzw0biuDkdXE98cw5w7zedmHB4cHhye0zrGgXR+7FmfTW3j/v37q9YzrjsL9/9r23EAACxm2HxU7V0Q2z66bgbS59H7AQDCWDqQlu4HAAhj6UBauh8AIIylA2npfgCAMJYOpKX7AQDCWDqQlu4HAAhj6UBauh8AIIylA2npfgCAMJYOpKX7AQDCWDqQlu4HAAhj6UBauh8AIAwbSL1bZ09u+XNsIC3dDwAQRvvD9TZs2i2H5jdiNNotgTYD6Wr0fgCAMNrdL8ZB86wNnOvXr68/Hk7X9J5m4/B6L3o/AEAow9Hthg5t8Ki137mH2dL9AAChbM60rg6vnoRuq91P7f15/5yl+zPyX5+kX9iKP078AAAAAElFTkSuQmCC',  r:308/184, pw:308, ph:184, rand:{l:0,  r:270, t:0, b:168}},
@@ -1014,7 +972,7 @@ HK_BOOT.push(function(){
   var dimsEl=document.getElementById('dims');
   function dims(x0,x1,y0,y1,lbl,lblH){
     if(!dimsEl) return;
-    var xm=(x0+x1)/2, ym=(y0+y1)/2, al=Math.max(3, Math.min(10, Math.round((x1-x0)/3))), ah=Math.round(al*0.4);   /* Pfeilspitzen nie laenger als ein Drittel der Masslinie */
+    var xm=(x0+x1)/2, ym=(y0+y1)/2, al=Math.max(3, Math.min(10, Math.round((x1-x0)/3))), ah=Math.round(al*0.4);   
     dimsEl.innerHTML =
       '<path class="dim" d="M'+x0+' '+(y1+20)+' V'+(y1+56)+' M'+x1+' '+(y1+8)+' V'+(y1+56)+'"/>'+
       '<line class="dim" x1="'+x0+'" y1="'+(y1+48)+'" x2="'+x1+'" y2="'+(y1+48)+'"/>'+
@@ -1025,9 +983,6 @@ HK_BOOT.push(function(){
       '<path class="dim" d="M'+(x0-42)+' '+y0+' l-4 10 M'+(x0-42)+' '+y0+' l4 10 M'+(x0-42)+' '+y1+' l-4 -10 M'+(x0-42)+' '+y1+' l4 -10"/>'+
       '<text class="dimtxt" transform="translate('+(x0-64)+' '+ym+') rotate(-90)" text-anchor="middle">'+(lblH||'Höhe')+'</text>';
   }
-  /* Gliederheizkoerper (Guss, Stahl, Stahlrohr, Alu): Vorderansicht als SVG aus Gliedern, gleiche Formen wie die Kachel-Bilder.
-     Hoehe = SY0..SY1 wie die Seitenansicht; Naben bei Guss/Stahl ueber nabenY (identisch zur Seitenansicht).
-     Bis 20 Glieder alle, darueber links 8 und rechts 8 mit Bruchlinie. Teilung je Glied ist Bildmass, kein Massstab. */
   var GL_PITCH = {gussradiator:36, stahlradiator:26, stahlrohrradiator:15.5, aluheizkoerper:28.5};
   function aluY(opt){
     var ah=SY1-SY0, ains=(opt.na && opt.bh) ? Math.round((opt.bh-opt.na)/2*ah/opt.bh) : 10;
@@ -1035,8 +990,6 @@ HK_BOOT.push(function(){
   }
   function bildGlieder(id, n, opt, lblL, lblH){
     var y0=SY0, y1=SY1, H=y1-y0, n0=n||10, brk=n0>20, nz=brk ? 16 : n0, i, s='', f2=function(v){ return Math.round(v*100)/100; };
-    /* Fuge je Art; Koerper geht exakt von x0 bis x1 (letzte Fuge nicht mitgezaehlt). Mit Thermostatkopf rechts (Stahlrohr, Alu)
-       bleibt mindestens 12 Einheiten Abstand zur Wandlinie der Seitenansicht (x = 466): Kopf endet 33 rechts von x1 */
     var fuF=function(q){ return id==='stahlrohrradiator' ? q*0.2 : ((id==='stahlradiator'||id==='gussradiator') ? 0 : Math.max(1.5,q*0.05)); };
     var pn=GL_PITCH[id], G=0, p=pn, mitKopf=(id==='stahlrohrradiator'||id==='aluheizkoerper'), maxW=mitKopf ? 2*(466-12-33-265) : 330;
     if(brk){ p=Math.min(pn, 330/(16+1.3)); }
@@ -1051,8 +1004,7 @@ HK_BOOT.push(function(){
     var x0=265-W/2, x1=x0+W, fu=fuF(p);
     var w=p-fu, ny=(id==='gussradiator'||id==='stahlradiator') ? nabenY(opt) : (id==='aluheizkoerper' ? aluY(opt) : [y0+H*0.1, y1-H*0.1]);
     var bd='class="body" style="stroke-width:1.6"', th='class="thin" style="stroke-width:1.1"', cn='class="thin" style="stroke-width:1.1;fill:currentColor;fill-opacity:.1"';
-    var sw=Math.max(2, p*0.30);   /* Schlitz ca. 30 % der Teilung (Herstellerzeichnung) */
-    /* Glied mit Kopf- und Fussbereich (Nachbarn beruehren sich) und schmalerer Mitte (Schlitz zwischen den Gliedern) */
+    var sw=Math.max(2, p*0.30);   
     function gliedPfad(x, w, ya, yb, nyy, sw, ln, rn){
       var L=x, R=x+w, dl=sw/2, dr=sw/2, rc=Math.min(4, w*0.3), a=nyy[0]+9.5, b=nyy[1]-9.5, q=function(v){ return f2(v); };
       return 'M'+q(L)+' '+q(ya+rc)+' Q'+q(L)+' '+q(ya)+' '+q(L+rc)+' '+q(ya)+' H'+q(R-rc)+' Q'+q(R)+' '+q(ya)+' '+q(R)+' '+q(ya+rc)+
@@ -1061,7 +1013,6 @@ HK_BOOT.push(function(){
         ' V'+q(b)+' L'+q(L+dl)+' '+q(b-5)+' V'+q(a+5)+' L'+q(L)+' '+q(a)+' Z';
     }
     var xs=[]; for(i=0;i<nz;i++) xs.push(f2(x0 + i*p + (brk && i>=8 ? G : 0)));
-    /* Verbinder (Naben/Kragen) zwischen den Gliedern, hinter den Gliedern */
     if(id==='stahlrohrradiator'){
       var ch=11;
       for(i=0;i<nz-1;i++){ if(brk && i===7) continue; ny.forEach(function(y){ s+='<rect '+cn+' x="'+f2(xs[i]+w-1)+'" y="'+f2(y-ch/2)+'" width="'+f2(fu+2)+'" height="'+ch+'"/>'; }); }
@@ -1072,7 +1023,6 @@ HK_BOOT.push(function(){
         s+='<path '+bd+' d="'+gliedPfad(x, w, y0, y1, ny, sw)+'"/>';
       }
       if(id==='gussradiator'){
-        /* feine senkrechte Mittelnaht ueber die ganze Hoehe */
         if(w-sw>=5) s+='<line '+th+' x1="'+f2(x+w/2)+'" y1="'+y0+'" x2="'+f2(x+w/2)+'" y2="'+y1+'" opacity=".55"/>';
       } else if(id==='stahlradiator'){
         if(w-sw>=5) s+='<line '+th+' x1="'+f2(x+w/2)+'" y1="'+y0+'" x2="'+f2(x+w/2)+'" y2="'+y1+'" opacity=".6"/>';
@@ -1085,7 +1035,6 @@ HK_BOOT.push(function(){
         ny.forEach(function(y){ s+='<line '+th+' x1="'+f2(x+3)+'" y1="'+f2(y)+'" x2="'+f2(x+w-3)+'" y2="'+f2(y)+'" opacity=".5"/>'; });
       }
     }
-    /* Zubehoer wie im Kachel-Bild: Naben links (Guss, Stahl), Thermostatkopf und Anschluesse rechts (Stahlrohr, Alu) */
     if(id==='gussradiator'||id==='stahlradiator') ny.forEach(function(y){
       s+='<circle '+bd+' cx="'+f2(xs[0]-0.5)+'" cy="'+f2(y)+'" r="7.5"/>';
       if(id==='gussradiator') s+='<circle '+th+' cx="'+f2(xs[0]-0.5)+'" cy="'+f2(y)+'" r="3.8" opacity=".7"/>';
@@ -1100,10 +1049,9 @@ HK_BOOT.push(function(){
       (nz>1 ? [xs[nz-1]+w/2, xs[nz-2]+w/2] : [xs[0]+w/2]).forEach(function(cx){ s+='<rect '+bd+' x="'+f2(cx-4)+'" y="'+f2(y1-2)+'" width="8" height="15" rx="2"/>'; });
     }
     if(id==='aluheizkoerper'){
-      s+=kopf(x1-1, ny[0]-4.5);   /* mittig auf Nabenhoehe */
+      s+=kopf(x1-1, ny[0]-4.5);   
       s+='<rect '+bd+' x="'+f2(x1-1)+'" y="'+f2(ny[1]-5)+'" width="14" height="10" rx="2"/><rect '+bd+' x="'+f2(x1+12)+'" y="'+f2(ny[1]-8)+'" width="9" height="16" rx="3"/>';
     }
-    /* Bruchlinie: zwei Zickzacklinien in der Luecke */
     if(brk){
       [xs[7]+w+4, xs[8]-4].forEach(function(bx){
         var d='M'+f2(bx)+' '+(y0-8), st=22, k=0;
@@ -1111,13 +1059,12 @@ HK_BOOT.push(function(){
         s+='<path class="thin" style="stroke-width:2.2" d="'+d+'"/>';
       });
     }
-    front.innerHTML='<g style="color:#808080">'+s+'</g>';   /* Linienfarbe grau wie die Bilder (Strich = currentColor) */
+    front.innerHTML='<g style="color:#808080">'+s+'</g>';   
     dims(x0, x1, y0, y1, lblL, lblH);
     var cp=document.getElementById('callpos'); if(cp) cp.setAttribute('transform','translate('+Math.round(265-332)+' '+(y0-82)+')');
   }
   function bild(id, lblL, lblH){
     var b=BILD[id]; if(!b) return false;
-    /* Koerper (ohne Zubehoer) liegt genau auf SY0..SY1 (wie die Seitenansicht) und mittig auf x = 265; Massslinien enden an den Koerperkanten */
     var y0=SY0, y1=SY1; if(id==='badheizkoerper'){ y0=70; y1=288; }
     var rd=b.rand, bw=rd.r-rd.l, bh=rd.b-rd.t, sc=(y1-y0)/bh, bwp=bw*sc;
     var ix=265-(rd.l+bw/2)*sc, iy=y0-rd.t*sc, x0=265-bwp/2;
@@ -1127,11 +1074,6 @@ HK_BOOT.push(function(){
     return true;
   }
 
-  /* Konvektor / Unterflurkonvektor: Vorderansicht mit begrenztem Seitenverhaeltnis (Hoehe 28 bis 50 % der gezeichneten Laenge),
-     damit Gehaeuse bzw. Kanal erkennbar bleiben; die Massangaben zeigen die echten Werte. Schnitt nutzt dieselbe Hoehe und Lage. */
-  /* Anschlusslage JOCO Konvektor (Technik 2022/09, Anschlussmasse S. 8, 10, 12, 14, 16, 18): Mitte der beiden Anschluesse in mm,
-     x von der linken Kante der Bautiefe, y von der Oberkante der Bauhoehe. Vorlauf oben, Ruecklauf unten; bei Bauhoehe 40 mm auf halber Hoehe.
-     Bautiefe 60 bei Bauhoehe 40: nur ein Anschluss je Seite (wechselseitig, S. 23: "Typ 40/60 nur wechselseitig"). */
   function konvAnschluss(Hm, T){
     var top, bot;
     if(Hm===40){
@@ -1151,22 +1093,17 @@ HK_BOOT.push(function(){
     var x0=Math.round(265-g.w/2), w=g.w, y0=g.y0, y1=g.y1, h=g.h, s='', i;
     var bd='class="body" style="stroke-width:1.6"', th='class="thin" style="stroke-width:1.1"';
     if(id==='konvektor'){
-      /* Konvektor (JOCO Technik 2022/09, S. 5): unverkleideter Waermetauscher aus Kupfer-Rundrohren mit dichten senkrechten Aluminiumlamellen
-         (Luft von unten nach oben), kein Gehaeuse und kein Gitter. An den Enden die Rohranschluesse (links) und die Rohrboegen (rechts),
-         Lamellenlaenge ca. 150 mm kuerzer als die Gesamtlaenge. Endabschnitt als Bildmass, kein Massstab. */
       var ea=Math.max(12, Math.round(w*0.07)), lx0=x0+ea, lx1=x0+w-ea, an=g.an;
       var yr=function(mm){ return Math.round(y0+mm/g.hm*h); }, yt=yr(an.top[1]), yu=an.bot ? yr(an.bot[1]) : yt;
       s+='<rect '+bd+' x="'+lx0+'" y="'+y0+'" width="'+(lx1-lx0)+'" height="'+h+'" rx="2"/>';
       for(i=lx0+4; i<lx1-2; i+=3.5) s+='<line '+th+' x1="'+r1b(i)+'" y1="'+(y0+3)+'" x2="'+r1b(i)+'" y2="'+(y1-3)+'" opacity=".55"/>';
-      /* Anschlussrohre links auf den Hoehen der Anschluesse (Vorlauf oben, Ruecklauf unten) */
       s+='<path '+th+' style="stroke-width:1.6" d="M'+x0+' '+yt+' H'+lx0+(yu!==yt ? ' M'+x0+' '+yu+' H'+lx0 : '')+'"/>';
-      if(an.wechsel) s+='<path '+th+' style="stroke-width:1.6" d="M'+lx1+' '+yt+' H'+(x0+w)+'"/>';              /* wechselseitig: Anschluss rechts */
-      else if(yu!==yt){                                                                                             /* Rohrbogen rechts nur sichtbar, wenn die Rohre uebereinander liegen */
+      if(an.wechsel) s+='<path '+th+' style="stroke-width:1.6" d="M'+lx1+' '+yt+' H'+(x0+w)+'"/>';              
+      else if(yu!==yt){                                                                                             
         var rb=r1b((yu-yt)/2);
         s+='<path '+th+' style="stroke-width:1.6;fill:none" d="M'+lx1+' '+yt+' H'+(x0+w-ea/2)+' a'+rb+' '+rb+' 0 0 1 0 '+(yu-yt)+' H'+lx1+'"/>';
       }
     } else {
-      /* Bodenkanal im Laengsschnitt: Fussboden oben, Kanalwanne mit Rost buendig, Konvektor (Lamellen) darunter */
       s+='<line class="thin" x1="'+(x0-14)+'" y1="'+y0+'" x2="'+(x0+w+14)+'" y2="'+y0+'" stroke-width="3" opacity=".35"/>';
       s+='<rect '+bd+' x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+h+'" rx="3"/>';
       s+='<rect '+th+' x="'+(x0+4)+'" y="'+(y0+4)+'" width="'+(w-8)+'" height="10" rx="2" opacity=".8"/>';
@@ -1180,7 +1117,6 @@ HK_BOOT.push(function(){
     var cp=document.getElementById('callpos'); if(cp) cp.setAttribute('transform','translate('+Math.round(x0+w/2-332)+' '+(y0-82)+')');
   }
 
-  /* Schnitt rechts: Breite waechst mit der Bautiefe in mm */
   var tdim=document.getElementById('tdim'), SX=480, SY0=100, SY1=276, PXMM=0.2;
   function tiefeDim(xl,xr,mm,lbl,yb){
     if(!tdim) return;
@@ -1188,19 +1124,16 @@ HK_BOOT.push(function(){
     tdim.innerHTML='<path class="dim" d="M'+xl+' '+(296+d)+' V'+(312+d)+' M'+xr+' '+(296+d)+' V'+(312+d)+' M'+xl+' '+(304+d)+' H'+xr+'"/>'+
       '<path class="dim" d="M'+xl+' '+(304+d)+' l6 -3 M'+xl+' '+(304+d)+' l6 3 M'+xr+' '+(304+d)+' l-6 -3 M'+xr+' '+(304+d)+' l-6 3"/>'+
       '<text class="dimtxt" x="'+xm+'" y="'+(330+d)+'" text-anchor="middle">'+(mm ? (lbl||'Tiefe')+' '+mm : (lbl||'Tiefe'))+'</text>';
-    /* Beschriftung nie ueber den rechten Rand der Zeichnung hinaus (lange Woerter wie Kanalbreite bei groesserer Schrift) */
     var tt=tdim.querySelector('text');
     if(tt && tt.getComputedTextLength){ var tw=tt.getComputedTextLength(); if(tw && xm+tw/2>594) tt.setAttribute('x', Math.round(594-tw/2)); }
   }
   function wand(){ return '<line class="thin" x1="'+(SX-6)+'" y1="'+(SY0-4)+'" x2="'+(SX-6)+'" y2="'+(SY1+4)+'" stroke-width="3" opacity=".35"/>'; }
   function r1b(v){ return Math.round(v*10)/10; }
-  /* Wand mit zwei Konsolen (links der Seitenansicht), auf Koerperhoehe SY0..SY1 */
   function hang(wx){
     var s='<line class="thin" x1="'+wx+'" y1="'+(SY0-8)+'" x2="'+wx+'" y2="'+(SY1+8)+'" stroke-width="3" opacity=".35"/>';
     [SY0+34, SY1-34].forEach(function(y){ s+='<path class="thin" d="M'+wx+' '+y+' H'+(wx+14)+' M'+(wx+9)+' '+(y-5)+' V'+(y+5)+'" opacity=".7"/>'; });
     return s;
   }
-  /* Naben auf echter Hoehe: Abstand zur Ober-/Unterkante aus Bauhoehe und Nabenabstand (wie beim Alu); ohne Hoehe feste Naeherung */
   function nabenY(opt){
     var ah=SY1-SY0, ains=(opt.na && opt.bh) ? Math.round((opt.bh-opt.na)/2*ah/opt.bh) : 14;
     ains=Math.max(12, Math.min(ains, Math.round(ah*0.4)));
@@ -1210,8 +1143,6 @@ HK_BOOT.push(function(){
     var alt0=SY0, alt1=SY1; if(opt.y0){ SY0=opt.y0; SY1=opt.y1; }
     var w=Math.max(8, Math.round(mm*PXMM)), xl=SX, xr=SX+w, s=wand(), i;
     if(kind==='flach'){
-      /* Aufbau nach Typ (Wand links, Raum rechts), P = Platte, K = Konvektor:
-         10 P | 11 K P | 20 P _ P | 21 P K P | 22 P K K P | 30 P _ P _ P | 33 P K K P K P */
       var p=opt.p||2, k=opt.k||0, seq=[], gaps=Math.max(0,p-1), inGap=[];
       if(p===1){ if(k) seq.push('K'); seq.push('P'); }
       else {
@@ -1219,8 +1150,6 @@ HK_BOOT.push(function(){
         for(i=0;i<k;i++) inGap[i%gaps]++;
         for(i=0;i<p;i++){ seq.push('P'); if(i<gaps) for(var j=0;j<inGap[i];j++) seq.push('K'); }
       }
-      /* Seitenansicht passend zum Vorderbild: Abdeckung oben, Platten mit Wasserkanal, Konvektorlamellen,
-         Thermostatkopf nach vorn, Anschluss unten, Wandkonsolen. Breiten nach Aufbau, damit jeder Typ eindeutig ist. */
       var yC=100, yT=102, yB=276, r1=function(v){ return Math.round(v*10)/10; };
       var nP=p, nK=seq.length-p, pw=7, kw=12, x=xl, gap=nK ? 0 : (p>1 ? p*kw/(p-1) : 0);
       w=nP*pw + nK*kw + (nK ? 0 : gap*(p-1)); xr=xl+w;
@@ -1246,14 +1175,11 @@ HK_BOOT.push(function(){
       for(i=0;i<3;i++) s+='<line class="thin" x1="'+(xr+11+i*3)+'" y1="'+(vy-2)+'" x2="'+(xr+11+i*3)+'" y2="'+(vy+11)+'" opacity=".5"/>';
       if(k>0) s+='<rect class="body" style="stroke-width:1.6" x="'+(xl-1)+'" y="'+yC+'" width="'+(w+2)+'" height="8" rx="2.5"/>';
     } else if(kind==='konv' || kind==='ufk'){
-      /* Seitenansicht im echten Verhaeltnis Bautiefe : Bauhoehe (Konvektor) bzw. Kanalbreite : Kanalhoehe (Unterflur) mit eigenem Massstab opt.sc (px je mm),
-         begrenzt auf den freien Platz (groesste Tiefe = 100 px); vertikal mittig zur Vorderansicht. Jede Tiefe bleibt dadurch unterscheidbar. */
       var g=opt.g, sc=opt.sc, wm=Number(mm)||120;
       w=Math.max(14, Math.round(wm*sc)); xr=xl+w;
       var hh=Math.max(14, Math.round(opt.hmm*sc)), yc=Math.round((g.y0+g.y1)/2), ty=yc-Math.round(hh/2), by=ty+hh;
       var bd2='class="body" style="stroke-width:1.6"', th2='class="thin" style="stroke-width:1.1"';
       if(kind==='konv'){
-        /* Querschnitt des Waermetauschers (Kupfer-Rundrohre mit Aluminiumlamellen): Rechteck Bautiefe x Bauhoehe, Anschluss auf halber Hoehe, 30 mm von der Kante (JOCO Technik 2022/09, Anschlussmasse) */
         var wk=xl-10;
         s='<line class="thin" x1="'+wk+'" y1="'+(ty-12)+'" x2="'+wk+'" y2="'+(by+12)+'" stroke-width="3" opacity=".35"/>';
         [ty+Math.round(hh*0.28), by-Math.round(hh*0.28)].forEach(function(y){ s+='<path class="thin" d="M'+wk+' '+y+' H'+xl+'" opacity=".7"/>'; });
@@ -1263,7 +1189,6 @@ HK_BOOT.push(function(){
           if(p2) s+='<circle '+th2+' cx="'+r1b(xl+p2[0]*sc)+'" cy="'+r1b(ty+p2[1]*sc)+'" r="'+r1b(ra)+'" opacity=".85"/><circle '+th2+' cx="'+r1b(xl+p2[0]*sc)+'" cy="'+r1b(ty+p2[1]*sc)+'" r="'+r1b(ra*0.5)+'" opacity=".6"/>';
         });
       } else {
-        /* Bodenkanal im Querschnitt: Fussboden, U-Wanne (Kanalbreite x Kanalhoehe), Rost buendig oben, Waermetauscher mit Rohren darunter */
         s='<line class="thin" x1="'+(xl-14)+'" y1="'+ty+'" x2="'+(xr+14)+'" y2="'+ty+'" stroke-width="3" opacity=".35"/>';
         s+='<path '+bd2+' style="stroke-width:1.6;fill:none" d="M'+xl+' '+ty+' V'+by+' H'+xr+' V'+ty+'"/>';
         s+='<rect '+th2+' x="'+(xl+1)+'" y="'+ty+'" width="'+(w-2)+'" height="5" rx="1" opacity=".8"/>';
@@ -1274,10 +1199,8 @@ HK_BOOT.push(function(){
           [0.28,0.72].forEach(function(fx){ [0.3,0.7].forEach(function(fy){ s+='<circle '+th2+' cx="'+r1b(bx2+bw2*fx)+'" cy="'+r1b(by2+bh2*fy)+'" r="'+r1b(cr)+'" opacity=".7"/>'; }); });
         }
       }
-      s+='<path class="dim" d="M'+xl+' '+(by+4)+' V'+(g.y1+40)+' M'+xr+' '+(by+4)+' V'+(g.y1+40)+'"/>';   /* Masshilfslinien bis zur Massline auf Hoehe der Laengenmasslinie */
+      s+='<path class="dim" d="M'+xl+' '+(by+4)+' V'+(g.y1+40)+' M'+xr+' '+(by+4)+' V'+(g.y1+40)+'"/>';   
     } else if(kind==='alu'){
-      /* Alu-Gliederheizkoerper, Seitenansicht: vorne glatte Frontplatte, dahinter Rippen, hinten der Wasserkanal mit Naben oben/unten;
-         Lage der Naben nach Bauhoehe und Nabenabstand, Wand links mit Konsolen */
       w=Math.max(30, Math.round(mm*0.3)); xr=xl+w;
       var ah=SY1-SY0, ains=(opt.na && opt.bh) ? Math.round((opt.bh-opt.na)/2*ah/opt.bh) : 10, ya=SY0+ains, yz=SY1-ains, wa=xl-14, ay;
       s='<line class="thin" x1="'+wa+'" y1="'+(SY0-8)+'" x2="'+wa+'" y2="'+(SY1+8)+'" stroke-width="3" opacity=".35"/>';
@@ -1293,7 +1216,6 @@ HK_BOOT.push(function(){
         s+='<text class="dimtxt" transform="translate('+(dx+16)+' '+Math.round((ya+yz)/2)+') rotate(-90)" text-anchor="middle">Nabenabstand '+opt.na+'</text>';
       }
     } else if(kind==='rohr'){
-      /* Stahlrohrradiator, Seitenansicht: senkrechte Rundrohre (Anzahl wie gewaehlt), oben und unten Sammelstuecke ueber die ganze Tiefe; duenne Linien */
       var n=opt.n||3, gp=1.5, wr=xl-14;
       w=Math.max(28, Math.min(60, Math.round(mm*0.3))); xr=xl+w;
       var d=(w-(n-1)*gp)/n, th1='class="body" style="stroke-width:1.1"';
@@ -1302,9 +1224,6 @@ HK_BOOT.push(function(){
       s+='<rect class="body" style="stroke-width:1.4" x="'+(xl-1)+'" y="'+SY0+'" width="'+(w+2)+'" height="14" rx="5"/>';
       s+='<rect class="body" style="stroke-width:1.4" x="'+(xl-1)+'" y="'+(SY1-14)+'" width="'+(w+2)+'" height="14" rx="5"/>';
     } else if(kind==='guss' || kind==='stahl'){
-      /* Seitenansicht Guss (DIN 4703) und Stahlradiator: Rechteck mit kleinem Eckradius, senkrechte Langloecher (Schlitze) zwischen den Saeulen,
-         Anzahl nach Bautiefe (Guss 70/110/160/220/250 = 1/2/3/4/5, Stahl 110/160/220/250 = 1/2/3/4), Naben als Doppelkreis mittig auf Nabenhoehe.
-         Mittlere Schlitze enden zwischen den Naben, aeussere duerfen daneben bis nahe an Ober- und Unterkante reichen. */
       var gs=(kind==='guss'), nsl=(gs ? {70:1,110:2,160:3,220:4,250:5} : {110:1,160:2,220:3,250:4})[mm] || (gs ? 3 : 2);
       w=Math.max(30, Math.min(gs ? 75 : 66, Math.round(mm*0.3))); xr=xl+w;
       var gy=nabenY(opt), ahg=SY1-SY0, rh=gs ? 8 : 7, mg=gs ? 3 : 5, sl=3.2, cw=(w-2*mg-nsl*sl)/(nsl+1), cxm=xl+w/2, k2;
@@ -1320,8 +1239,6 @@ HK_BOOT.push(function(){
         s+='<circle class="thin" style="stroke-width:1.1" cx="'+r1b(cxm)+'" cy="'+y+'" r="'+(rh-3.6)+'" opacity=".75"/>';
       });
     } else if(kind==='bad'){
-      /* Handtuchheizkoerper Therm Direct: senkrechtes D-Profil 30 x 40 mm (Buderus Katalog Teil 5),
-         Seitenansicht = flache Rueckseite zur Wand, runde Vorderseite. Gleicher Massstab wie Flachheizkoerper. */
       w=Math.round(mm*0.42); xr=xl+w;
       var r2=w/2, wx2=xl-14;
       s='<line class="thin" x1="'+wx2+'" y1="'+(SY0-8)+'" x2="'+wx2+'" y2="'+(SY1+8)+'" stroke-width="3" opacity=".35"/>';
@@ -1355,14 +1272,13 @@ HK_BOOT.push(function(){
       schnitt('alu', mm||97, {zeigen:!!mm, bh:sel.hoehe||0, na:(k.nabenabstand && sel.hoehe) ? k.nabenabstand[String(sel.hoehe)] : 0});
     } else if(k.id==='konvektor' || k.id==='unterflurkonvektor'){
       var kg=konvGeom(sel.laenge||sel.baulaenge||1000, sel.hoehe||(k.id==='konvektor' ? 60 : 90));
-      /* Seitenansicht massstaeblich Tiefe : Hoehe (eigener Massstab je Kategorie: groesste Tiefe/Kanalbreite = 100 px), vertikal mittig zur Vorderansicht */
       var hmK=Number(sel.hoehe)||(k.id==='konvektor' ? 60 : 90), tK=sel.typ ? Number(sel.typ.tiefe_mm) : 120;
       if(k.id==='konvektor'){ kg.hm=hmK; kg.an=konvAnschluss(hmK, tK); }
       var kmax=Math.max.apply(null, k.typen.map(function(t){ return Number(t.tiefe_mm)||0; }));
       schnitt(k.id==='konvektor' ? 'konv' : 'ufk', sel.typ ? Number(sel.typ.tiefe_mm) : (k.id==='konvektor' ? 120 : 200),
               {g:kg, zeigen:!!sel.typ, tl:k.id==='unterflurkonvektor' ? k.typ_label : '', sc:100/kmax, hmm:Number(sel.hoehe)||(k.id==='konvektor' ? 60 : 90)});
     } else {
-      schnitt('bad', 40, {y0:70, y1:288, zeigen:true});   /* Therm Direct: immer 40 mm tief */
+      schnitt('bad', 40, {y0:70, y1:288, zeigen:true});   
     }
     var h = sel.hoehe ? hLbl(k)+' '+sel.hoehe : hLbl(k), L;
     if(k.id==='badheizkoerper') L = sel.breite ? 'Breite '+sel.breite : 'Breite';
@@ -1374,7 +1290,6 @@ HK_BOOT.push(function(){
     else if(GL_PITCH[k.id]) bildGlieder(k.id, sel.glieder||0, {bh:sel.hoehe||0, na:(k.nabenabstand && sel.hoehe) ? k.nabenabstand[String(sel.hoehe)] : 0}, L, h);
     else bild((k.id==='flachheizkoerper' && sel.typ && !sel.typ.konvektoren) ? 'flach_hygiene' : k.id, L, h);
   }
-  /* Ausschnitt automatisch auf die Zeichnung zuschneiden, damit sie die Karte ausfuellt (Seitenverhaeltnis 3:2) */
   var svg=front.ownerSVGElement;
   function fitView(){
     try{
@@ -1502,7 +1417,6 @@ HK_BOOT.push(function(){
     }).catch(function(){ document.getElementById('lgpw').value = ''; zeigeLogin('Keine Verbindung zum Server. Bitte erneut versuchen.'); });
   });
 
-  /* Abmelden: auch ohne Verbindung lokal abmelden und neu laden */
   out.addEventListener('click', function(){
     sb.auth.signOut().catch(function(){ return sb.auth.signOut({ scope: 'local' }); }).catch(function(){}).then(function(){ location.reload(); });
   });
